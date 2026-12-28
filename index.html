@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meja</title>
+<meta name="description" content="One table for two: what you eat, what you burn, and your weight.">
+<meta name="theme-color" content="#cdf1e1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meja">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="meja.css?v=050eeedc">
+</head>
+<body class="wait">
+<canvas id="cv" aria-label="The table, with every dish of the day on it"></canvas>
+<header>
+  <span class="brand"><b class="logo">Meja</b><small id="state" role="status"></small></span>
+  <nav class="when" aria-label="Day"><button id="prev" aria-label="Day before"></button><button id="date">Today</button><button id="next" aria-label="Day after"></button></nav>
+  <button id="gear" class="round" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h2.5M11 12h9M4 17h9M17.5 17H20"/><circle cx="15.2" cy="7" r="2.3"/><circle cx="8.8" cy="12" r="2.3"/><circle cx="15.2" cy="17" r="2.3"/></svg></button>
+</header>
+<main>
+  <section id="s0">
+    <div id="them"></div>
+    <div class="cloth low" id="mine">
+      <button class="who me" id="me" aria-label="See everything you ate"><span class="nm"><i></i>You</span><span class="big"><b id="mNum"></b> <span id="mWord"></span></span><span class="of" id="mOf"></span></button>
+      <div class="how"><button class="find" id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search food</span></button><div id="whoSeg"></div></div>
+      <div class="chips" id="foods"></div>
+    </div>
+  </section>
+  <section id="s1">
+    <div class="say"><h2 id="bNum"></h2><p class="lead" id="bLead"></p><p class="more" id="bMore"></p></div>
+    <div class="cloth low"><div id="did"></div><p class="cap" id="mCap">Add what you did</p><div class="chips moves" id="moves"></div></div>
+  </section>
+  <section id="s2">
+    <div class="say"><h2 id="wNum"></h2><p class="lead" id="wLead"></p></div>
+    <div class="cloth low"><div id="scale"></div></div>
+  </section>
+  <section id="s3"><div class="say"><h2>Your week</h2><p class="lead" id="kLead"></p><p class="steps"><button id="wPrev" class="soft">Week before</button><button id="wNext" class="soft">Week after</button></p></div></section>
+</main>
+<div id="tags"></div>
+<nav id="parts" aria-label="Parts"><button aria-label="The table"></button><button aria-label="Burned"></button><button aria-label="Weight"></button><button aria-label="Your week"></button></nav>
+<div id="sheets"></div>
+<div id="note" role="status"></div>
+<noscript>Meja needs JavaScript.</noscript>
+<script src="meja.js?v=050eeedc" defer></script>
+</body>
+</html>

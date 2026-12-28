@@ -1,0 +1,20 @@
+{
+  "name": "meja",
+  "version": "1.0.0",
+  "description": "Meja, a calorie tracker for two",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "esbuild src/store.js --bundle --format=esm --platform=node --outfile=out/store.mjs --log-level=warning && node test/foods.mjs && node test/sums.mjs && node test/store.mjs",
+    "pictures": "node tools/pictures.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.118.0",
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "1.56.0"
+  }
+}
