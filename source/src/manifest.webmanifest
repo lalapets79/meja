@@ -1,7 +1,7 @@
 {
   "name": "Meja",
   "short_name": "Meja",
-  "description": "One table for two: what you eat, what you burn, and your weight.",
+  "description": "Three meals and four minutes a day, and every day becomes a flower. For two.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -15,7 +15,8 @@
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Add food", "url": "./?go=food", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Today's Tabata", "url": "./?go=tabata", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Add a meal", "url": "./?go=food", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Weigh in", "url": "./?go=weigh", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }

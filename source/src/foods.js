@@ -350,6 +350,9 @@ sambal|Sambal belacan|1 teaspoon|10|tomyam|extras|参巴 chilli|m
 export const MENU = [["rice", "Rice"], ["noodles", "Noodles"], ["bread", "Bread and breakfast"], ["dishes", "Meat, fish, egg"], ["veg", "Vegetables and soup"], ["western", "Western"], ["snacks", "Snacks and kuih"], ["sweet", "Sweet"], ["fruit", "Fruit"], ["drinks", "Drinks"], ["extras", "Extras"]];
 export const FOODS = T.trim().split("\n").map((l) => { const [key, name, serving, kcal, look, part, also, from] = l.split("|"); return {key, name, serving, kcal: +kcal, look, part, also, from, words: (name + " " + also).toLowerCase()}; });
 export const FOOD_BY = Object.fromEntries(FOODS.map((f) => [f.key, f]));
+/* the name people here use in Chinese is the first one behind each dish, with a few exceptions */
+const ZHN = {nasilemakplain: "原味椰浆饭", nasigorengusa: "USA 炒饭", mixedrice: "杂饭，一肉两菜", mixedrice2: "杂饭，两肉一菜", peanutsauce: "沙爹花生酱", sambal: "参巴辣椒", kopio: "咖啡乌", tabata: "Tabata", gymhard: "重量训练，重", gym: "重量训练", bikeeasy: "骑脚踏车，轻松", bike: "骑脚踏车", swim: "游泳，轻松", swimhard: "游泳，快", jog: "慢跑", run: "跑步", walk: "走路", walkslow: "慢走、逛街", hike: "爬山", hikepack: "背包登山", cooking: "煮饭洗碗", circuit: "循环训练", cardio: "跟影片运动"}, cjk = /[\u3400-\u9fff][\u3400-\u9fff0-9]*/;
+export const nameIn = (f, zh) => !zh ? f.name : ZHN[f.key] || ((f.also || "").match(cjk) || [f.name])[0];
 
 /* the words people type first, whole words before pieces of words */
 const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
@@ -372,6 +375,7 @@ jog|Jog, about 8 km/h|8.3|慢跑 running lari
 run|Run, about 10 km/h|9.3|跑步 running lari
 gym|Weights|3.5|健身房 举重 gym lifting resistance
 gymhard|Weights, heavy|6|健身房 重训 gym lifting powerlifting
+tabata|Tabata|6|间歇训练 高强度 hiit interval
 circuit|Circuit training|5|循环训练 hiit
 cardio|Workout video|4|健身操 运动视频 home exercise
 elliptical|Elliptical trainer|5|椭圆机

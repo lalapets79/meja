@@ -1,11 +1,13 @@
 {
   "name": "meja",
-  "version": "1.0.0",
-  "description": "Meja, a calorie tracker for two",
+  "version": "2.0.0",
+  "description": "Meja, eating well for two without counting calories",
   "scripts": {
     "build": "./build.sh",
-    "test": "esbuild src/store.js --bundle --format=esm --platform=node --outfile=out/store.mjs --log-level=warning && node test/foods.mjs && node test/sums.mjs && node test/store.mjs",
-    "pictures": "node tools/pictures.mjs"
+    "test": "esbuild src/store.js --bundle --format=esm --platform=node --outfile=out/store.mjs --log-level=warning && esbuild test/plan-entry.js --bundle --format=esm --platform=node --outfile=out/plan.mjs --log-level=warning && esbuild src/pair.js --bundle --format=esm --platform=node --outfile=out/pair.mjs --log-level=warning && esbuild test/today-entry.js --bundle --format=esm --platform=node --outfile=out/today.mjs --log-level=warning && esbuild test/words-entry.js --bundle --format=esm --platform=node --outfile=out/words.mjs --log-level=warning --inject:test/words-stub.js && node test/today.mjs && node test/words.mjs && node test/foods.mjs && node test/sums.mjs && node test/store.mjs && node test/plan.mjs && node test/pair.mjs",
+    "pictures": "node tools/pictures.mjs",
+    "figures": "node tools/figures.mjs",
+    "font": "tools/font.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",

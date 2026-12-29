@@ -25,7 +25,7 @@ export function store(net, me, {box = LS, lock = globalThis.navigator && navigat
 
   /* sending, one after the other, and only one window of the app at a time */
   let busy = false; const again = () => { clearTimeout(timer); if (!dead) timer = setTimeout(flush, [2500, 8000, 20000, 60000][Math.min(3, tries++)]); };
-  async function run() { let q; while (!dead && (q = todo()[0])) { sent = q.k; try { await net.send(q); box.del(q.k); if (away || tries) { away = false; tries = 0; } tell("sent"); } catch (e) {
+  async function run() { let q; while (!dead && (q = todo()[0])) { sent = q.k; try { await net.send(q); box.del(q.k); touch(q.t, q.id);/* an answer that is on its way was read before this arrived, so it doesn't count for this one */ if (away || tries) { away = false; tries = 0; } tell("sent"); } catch (e) {
         if (e.wait) { away = true; tell("away"); again(); return; }
         /* sharing with somebody who has left the table: keep the dish, without them */
         if (q.t === "food" && q.op === "put" && q.row.with_id && q.row.user_id === me && e.code === "42501") { box.del(q.k); const r = {...q.row, with_id: null}; if (!todo().some((x) => x.t === "food" && x.id === q.id)) { D.food.set(q.id, r); note("food", "put", r); } continue; }

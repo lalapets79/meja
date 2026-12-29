@@ -259,7 +259,8 @@ export const FOOD = {
   },
 };
 const made = {};
-export const dish = (n) => { const o = (made[n] ||= FOOD[n]()), c = o.clone(); c.userData = o.userData; return c; };
+/* a newer Meja on the other phone may know a dish that this one doesn't: then it is a plate of rice */
+export const dish = (n) => { const o = (made[n] ||= (FOOD[n] || FOOD.mixedrice)()), c = o.clone(); c.userData = o.userData; return c; };
 function thick(g, t) { const a = g.clone(), b = g.clone(), p = b.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) - n.getX(i) * t, p.getY(i) - n.getY(i) * t, p.getZ(i) - n.getZ(i) * t); const ix = [...b.index.array]; for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]]; b.setIndex(ix); b.computeVertexNormals(); return mergeGeometries([a, b]); }
 
 /* ── what stays on the table ── */

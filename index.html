@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Meja</title>
-<meta name="description" content="One table for two: what you eat, what you burn, and your weight.">
+<meta name="description" content="One table for two: three meals and four minutes a day, and every day becomes a flower.">
 <meta name="theme-color" content="#cdf1e1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="meja.css?v=050eeedc">
+<link rel="stylesheet" href="meja.css?v=d959dbd5">
 </head>
 <body class="wait">
 <canvas id="cv" aria-label="The table, with every dish of the day on it"></canvas>
@@ -28,26 +28,35 @@
   <section id="s0">
     <div id="them"></div>
     <div class="cloth low" id="mine">
-      <button class="who me" id="me" aria-label="See everything you ate"><span class="nm"><i></i>You</span><span class="big"><b id="mNum"></b> <span id="mWord"></span></span><span class="of" id="mOf"></span></button>
-      <div class="how"><button class="find" id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Search food</span></button><div id="whoSeg"></div></div>
-      <div class="chips" id="foods"></div>
+      <div class="hd8"><button class="left8" id="me"></button><button class="tile8" id="tile"></button></div>
+      <button class="bowls" id="bowls" tabindex="-1" aria-hidden="true"></button>
+      <div class="plates" id="plates"></div>
+      <div class="do8" id="acts"><button class="go" id="go"></button><button class="soft" id="snack"></button></div>
     </div>
   </section>
   <section id="s1">
     <div class="say"><h2 id="bNum"></h2><p class="lead" id="bLead"></p><p class="more" id="bMore"></p></div>
-    <div class="cloth low"><div id="did"></div><p class="cap" id="mCap">Add what you did</p><div class="chips moves" id="moves"></div></div>
+    <div class="cloth low"><div id="tab"></div><div id="did"></div><p class="cap" id="mCap"></p><div class="chips moves" id="moves"></div></div>
   </section>
   <section id="s2">
-    <div class="say"><h2 id="wNum"></h2><p class="lead" id="wLead"></p></div>
+    <div class="say"><h2 id="wNum"></h2><p class="lead" id="wLead"></p><p class="more" id="wMore"></p></div>
     <div class="cloth low"><div id="scale"></div></div>
   </section>
-  <section id="s3"><div class="say"><h2>Your week</h2><p class="lead" id="kLead"></p><p class="steps"><button id="wPrev" class="soft">Week before</button><button id="wNext" class="soft">Week after</button></p></div></section>
+  <section id="s3">
+    <div class="say"><h2 id="kNum"></h2><p class="lead" id="kLead"></p></div>
+    <div id="bigday" aria-hidden="true"></div>
+    <div class="cloth low"><div id="month"></div><div class="steps"><button id="wPrev" class="soft"></button><button id="wNext" class="soft"></button></div></div>
+  </section>
 </main>
-<div id="tags"></div>
-<nav id="parts" aria-label="Parts"><button aria-label="The table"></button><button aria-label="Burned"></button><button aria-label="Weight"></button><button aria-label="Your week"></button></nav>
+<nav id="parts">
+  <button><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/></svg><span></span></button>
+  <button><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.200" cy="4.600" r="2"/><path d="m6.200 9.400 4-1.900 3.300 2.300 1.400 2.700 3.200.7M12.200 10.800l-2 4.100 3.300 2.200.4 4.200M10 15.100l-1.500 2.700-3.900.5"/></svg><span></span></button>
+  <button><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.600" y="4.200" width="16.800" height="15.600" rx="4.200"/><path d="M8 10.200a5.600 5.600 0 0 1 8 0M12 10.600l1.700-2.200"/></svg><span></span></button>
+  <button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-3.400-2.300-3.600-6.400 0-9 3.600 2.600 3.400 6.700 0 9Zm0 0c2.300-3.400 6.400-3.600 9 0-2.600 3.600-6.700 3.400-9 0Zm0 0c3.400 2.300 3.600 6.400 0 9-3.600-2.600-3.400-6.700 0-9Zm0 0c-2.300 3.400-6.400 3.600-9 0 2.600-3.600 6.700-3.400 9 0Z"/></svg><span></span></button>
+</nav>
 <div id="sheets"></div>
 <div id="note" role="status"></div>
 <noscript>Meja needs JavaScript.</noscript>
-<script src="meja.js?v=050eeedc" defer></script>
+<script src="meja.js?v=d959dbd5" defer></script>
 </body>
 </html>
