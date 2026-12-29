@@ -12,10 +12,11 @@ nasilemakrendang|Nasi lemak with rendang|1 plate|420|nasilemak|rice|椰浆饭仁
 nasilemaksotong|Nasi lemak with sambal sotong|1 plate|410|nasilemak|rice|椰浆饭苏东 squid|m
 chickenrice|Chicken rice|1 plate with chicken and vegetables|450|chickenrice|rice|鸡饭 nasi ayam hainan 白斩鸡|m
 chickenriceroast|Chicken rice, roasted|1 plate|520|chickenrice|rice|烧鸡饭 nasi ayam panggang|e
+chickenricelight|Chicken rice, less rice, no skin|1 plate|300|chickenrice|rice|鸡饭少饭去皮 nasi ayam kurang nasi less rice|g
 duckrice|Roast duck rice|1 plate|670|chickenrice|rice|烧鸭饭 nasi itik|e
 charsiewrice|Char siew rice|1 plate|605|chickenrice|rice|叉烧饭 bbq pork rice|e
 whiterice|White rice|1 bowl, 2 scoops|200|rice|rice|白饭 nasi putih|m
-brownrice|Brown rice|1 bowl, 2 scoops|170|rice|rice|糙米饭 nasi perang|e
+brownrice|Brown rice|1 bowl, 2 scoops|170|brownrice|rice|糙米饭 nasi perang|e
 friedricekampung|Nasi goreng kampung|1 plate|540|friedrice|rice|甘榜炒饭 village fried rice|g
 friedricechinese|Fried rice|1 plate|640|friedrice|rice|炒饭 nasi goreng cina yangzhou 扬州炒饭|g
 friedricechicken|Fried rice with chicken|1 set|450|friedrice|rice|鸡肉炒饭 nasi goreng ayam|m
@@ -37,6 +38,7 @@ bakchang|Bak chang|1 dumpling|450|fritters|rice|肉粽 粽子 rice dumpling zong
 sushiroll|Sushi roll|6 pieces|250|sushi|rice|寿司卷 maki|e
 nigiri|Salmon nigiri|2 pieces|110|sushi|rice|三文鱼寿司 sushi|e
 bibimbap|Bibimbap|1 bowl|560|mixedrice|rice|韩式拌饭 korean|e
+leicha|Thunder tea rice|1 bowl|480|p-tofu|rice|擂茶饭 lei cha hakka|e
 katsucurry|Katsu curry rice|1 plate|850|mixedrice|rice|日式咖喱猪排饭 japanese curry chicken|e
 ayamgepuk|Ayam gepuk with rice|1 set|780|mixedrice|rice|ayam penyet 印尼辣炸鸡饭 smashed chicken|e
 nasigorengusa|Nasi goreng USA|1 plate|800|friedrice|rice|nasi goreng daging merah telur 炒饭|e
@@ -64,9 +66,11 @@ panmee|Pan mee soup|1 bowl|450|soupnoodles|noodles|板面 banmian|e
 panmeedry|Chilli pan mee|1 bowl|600|drynoodles|noodles|辣椒板面 干捞板面 dry|e
 lohmee|Loh mee|1 bowl|390|soupnoodles|noodles|卤面 lor mee|e
 fishballnoodles|Fish ball noodles|1 bowl|330|soupnoodles|noodles|鱼丸面 鱼蛋粉|e
+fishbihun|Sliced fish bihun soup|1 bowl|350|soupnoodles|noodles|鱼片米粉汤 鱼片汤 清汤 sup ikan bihun|e
 kueyteowsoup|Kuey teow soup|1 bowl|280|soupnoodles|noodles|粿条汤 kuetiau sup ipoh hor fun 河粉|g
 meesoup|Mee soup|1 bowl|380|soupnoodles|noodles|面汤 mi sup|m
 bihunsoup|Bihun soup|1 bowl|320|soupnoodles|noodles|米粉汤 bihun sup|e
+sotoayam|Soto ayam|1 bowl|310|soup|noodles|索多鸡汤 soto nasi himpit|e
 meerebus|Mee rebus|1 bowl|450|currymee|noodles|马来卤面 mi rebus|g
 meebandung|Mee bandung|1 bowl|550|currymee|noodles|万隆面 mi bandung muar|m
 hailammee|Hailam mee|1 plate|540|blacknoodles|noodles|海南面 mi hailam|g
@@ -96,6 +100,8 @@ kayatoast|Kaya toast|2 slices with butter|270|kayatoast|bread|咖椰面包 烤�
 kayatoastset|Kaya toast set|toast, 2 soft eggs and kopi|550|kayatoast|bread|咖椰面包套餐 breakfast set|g
 whitebread|White bread|2 slices|160|sandwich|bread|白面包 roti putih|m
 wholemeal|Wholemeal bread|2 slices|140|sandwich|bread|全麦面包|e
+sweetpotato|Sweet potato, steamed|1 medium, 150 g|130|sweetpotato|bread|番薯 地瓜 ubi keledek|e
+corn|Corn on the cob|1 cob|100|corn|bread|玉米 jagung|e
 eggsandwich|Egg sandwich|1 sandwich|280|sandwich|bread|鸡蛋三明治 sandwic telur|e
 tunasandwich|Tuna sandwich|1 sandwich|270|sandwich|bread|金枪鱼三明治 吞拿鱼 sandwic|e
 clubsandwich|Club sandwich|1 sandwich|550|sandwich|bread|总汇三明治|e
@@ -121,14 +127,18 @@ softeggs|Half-boiled eggs|2 eggs|150|boiledeggs|dishes|半生熟蛋 telur separu
 boiledegg|Boiled egg|1 egg|75|boiledeggs|dishes|水煮蛋 telur rebus|m
 friedegg|Fried egg|1 egg|110|friedegg|dishes|煎蛋 荷包蛋 telur mata goreng|e
 omelette|Omelette|1 piece|100|friedegg|dishes|煎蛋饼 telur dadar|m
-steamedegg|Steamed egg|1 bowl|120|beancurd|dishes|蒸水蛋|e
+steamedegg|Steamed egg|1 bowl|120|steamegg|dishes|蒸水蛋|e
+tomatoegg|Tomato and egg|1 serving|170|friedegg|dishes|番茄炒蛋 telur tomato|e
 friedchicken|Fried chicken|1 large piece|270|friedchicken|dishes|炸鸡 ayam goreng|m
 friedchickenspiced|Ayam goreng berempah|1 piece|200|friedchicken|dishes|香料炸鸡 spiced fried chicken|m
 fastfoodchicken|Fast food fried chicken|1 piece|220|friedchicken|dishes|快餐炸鸡 kfc mcd ayam|e
 koreanchicken|Korean fried chicken|4 pieces|480|friedchicken|dishes|韩式炸鸡 bbq|e
-grilledchicken|Grilled chicken|1 piece|130|friedchicken|dishes|烤鸡 ayam panggang percik|m
-chickenbreast|Chicken breast|1 piece, 120 g|200|steak|dishes|鸡胸肉|e
+grilledchicken|Grilled chicken|1 piece|130|gchicken|dishes|烤鸡 ayam panggang percik|m
+chickenbreast|Chicken breast|1 piece, 120 g|200|gchicken|dishes|鸡胸肉|e
 steamedchicken|Steamed chicken|1 serving|180|chickenrice|dishes|蒸鸡 白切鸡|e
+tandoori|Tandoori chicken|1 piece|230|friedchicken|dishes|印度烤鸡 ayam tandoori|e
+stirchicken|Stir-fried chicken|1 serving|190|chickengreens|dishes|炒鸡肉 鸡丁 ayam goreng kunyit masak|e
+stirbeef|Stir-fried beef|1 serving|190|beefgreens|dishes|炒牛肉 daging masak|e
 chickencurry|Chicken curry|1 piece with sauce|200|curry|dishes|咖喱鸡 kari ayam|m
 ayamkicap|Soy sauce chicken|1 piece|200|curry|dishes|豉油鸡 酱油鸡 ayam masak kicap|m
 ayammerah|Ayam masak merah|1 piece|140|curry|dishes|红烧参巴鸡|m
@@ -147,38 +157,43 @@ satay|Satay, chicken|5 sticks|200|satay|dishes|沙爹鸡 sate ayam|m
 sataybeef|Satay, beef|5 sticks|190|satay|dishes|沙爹牛 sate daging|m
 friedfish|Fried fish|1 small fish|180|fish|dishes|煎鱼 炸鱼 ikan goreng|m
 grilledfish|Grilled fish|1 small fish|80|fish|dishes|烤鱼 ikan bakar|m
-steamedfish|Steamed fish with ginger|1 piece|100|fish|dishes|姜蒸鱼 清蒸鱼 ikan kukus|m
+steamedfish|Steamed fish with ginger|1 piece|100|steamfish|dishes|姜蒸鱼 清蒸鱼 ikan kukus|m
 fishcurry|Fish curry|1 piece with sauce|70|curry|dishes|咖喱鱼 kari ikan|m
 asampedas|Asam pedas|1 piece with sauce|190|curry|dishes|亚参鱼 ikan asam pedas|m
-salmon|Grilled salmon|1 piece|230|fish|dishes|烤三文鱼|e
-cannedtuna|Canned tuna|half a can|110|fish|dishes|罐头金枪鱼 吞拿鱼|e
+salmon|Grilled salmon|1 piece|230|salmon|dishes|烤三文鱼|e
+fishsoup|Sliced fish soup|1 bowl, no noodles|160|soup|dishes|鱼片清汤 sup ikan|e
+cannedtuna|Canned tuna|half a can|110|tuna|dishes|罐头金枪鱼 吞拿鱼|e
 sambalsotong|Sambal sotong|4 small squid|100|prawns|dishes|参巴苏东 squid|m
 friedsquid|Fried squid|1 scoop|150|fritters|dishes|炸苏东 sotong goreng tepung calamari|m
 sambalprawn|Sambal prawns|1 scoop|70|prawns|dishes|参巴虾 sambal udang|m
 friedprawn|Turmeric fried prawns|3 prawns|90|prawns|dishes|黄姜虾 udang goreng kunyit|m
+steamedprawn|Boiled prawns|8 medium|90|boiledprawns|dishes|白灼虾 蒸虾 udang rebus kukus|e
 chillicrab|Chilli crab|2 small crabs|140|prawns|dishes|辣椒螃蟹 ketam masak cili|m
 anchovysambal|Sambal ikan bilis|2 tablespoons|100|nuts|dishes|参巴江鱼仔 anchovies|m
 friedtofu|Fried tofu|1 piece|70|tofu|dishes|炸豆腐 tauhu goreng|m
+steamedtofu|Steamed tofu|1 block, 160 g|110|beancurd|dishes|蒸豆腐 tauhu kukus|e
 stuffedtofu|Tauhu sumbat|2 pieces|140|tofu|dishes|酿豆卜 stuffed tofu|m
 mapotofu|Mapo tofu|1 serving|250|tofu|dishes|麻婆豆腐|e
-tempeh|Fried tempeh|1 large piece|255|tofu|dishes|天贝 tempe goreng|m
+tempeh|Fried tempeh|1 large piece|255|tempeh|dishes|天贝 tempe goreng|m
 nuggets|Chicken nuggets|5 pieces|300|fritters|dishes|鸡块|m
 sausage|Sausage|1 piece|100|bun|dishes|香肠 sosej|m
 fishballs|Fried fish balls|1 scoop|105|fritters|dishes|炸鱼丸 bebola ikan|m
 dumplings|Steamed dumplings|5 pieces|220|dumplings|dishes|蒸饺 水饺|e
 gyoza|Fried gyoza|5 pieces|280|dumplings|dishes|煎饺 锅贴 potsticker|e
 kangkung|Stir-fried kangkung|1 plate, 2 scoops|100|greens|veg|炒空心菜 马来风光 belacan|m
+beansprouts|Stir-fried bean sprouts|1 plate, 2 scoops|80|greens|veg|炒豆芽 芽菜 taugeh tauge|e
 mixedveg|Stir-fried vegetables|1 plate, 2 scoops|100|greens|veg|炒青菜 炒杂菜 sayur campur sawi|m
-broccoli|Broccoli and cauliflower|1 plate, 2 scoops|40|greens|veg|西兰花 brokoli|m
+broccoli|Broccoli and cauliflower|1 plate, 2 scoops|40|broccoli|veg|西兰花 brokoli|m
 kailan|Kailan with salted fish|1 plate, 2 scoops|160|greens|veg|咸鱼芥兰 kailan ikan masin|m
 lemakcabbage|Cabbage in coconut milk|1 scoop|135|soup|veg|椰奶包菜 kobis masak lemak|m
 ulam|Ulam with sambal|1 bowl|30|salad|veg|马来生菜 kerabu|m
-dalca|Vegetable dalca|1 scoop|130|curry|veg|咖喱蔬菜 sayur|m
-dhal|Dhal curry|1 scoop|70|curry|veg|豆子咖喱 lentil|m
+dalca|Vegetable dalca|1 scoop|130|dhal|veg|咖喱蔬菜 sayur|m
+dhal|Dhal curry|1 scoop|70|dhal|veg|豆子咖喱 lentil|m
 yeesang|Yee sang|1 serving|200|salad|veg|鱼生 捞生 prosperity|e
-kimchi|Kimchi|1 small plate|20|greens|veg|泡菜|e
+kimchi|Kimchi|1 small plate|20|kimchi|veg|泡菜|e
 salad|Green salad|1 bowl, no dressing|40|salad|veg|沙拉 生菜|e
 eggsalad|Salad with egg|1 bowl with light dressing|180|salad|veg|鸡蛋沙拉|e
+chickensalad|Chicken salad|1 bowl with light dressing|260|salad|veg|鸡肉沙拉 ayam|e
 caesar|Caesar salad|1 bowl|330|salad|veg|凯撒沙拉|e
 tomyam|Tom yam soup|1 small bowl|75|tomyam|veg|东炎汤 冬阴功|m
 chickensoup|Chicken soup|1 small bowl|80|soup|veg|鸡汤 sup ayam|m
@@ -233,6 +248,7 @@ marie|Marie biscuits|3 pieces|100|cookies|snacks|玛丽饼干 biskut|m
 cookies|Cookies|2 pieces|150|cookies|snacks|曲奇 biskut|e
 potatochips|Potato chips|1 small bag|160|chips|snacks|薯片 kerepek kentang|e
 peanuts|Peanuts|1 handful|170|nuts|snacks|花生 kacang tanah|e
+edamame|Edamame|1 small bowl|120|edamame|snacks|毛豆 枝豆 kacang soya|e
 nuts|Mixed nuts|1 handful|180|nuts|snacks|坚果 cashew almond 腰果 杏仁|e
 muruku|Muruku|1 handful|150|chips|snacks|印度香脆 murukku|e
 popcorn|Popcorn|1 small box|250|chips|snacks|爆米花|e
@@ -278,7 +294,7 @@ jackfruit|Jackfruit|4 pieces|75|mango|fruit|菠萝蜜 nangka cempedak 尖必辣|
 dragonfruit|Dragon fruit|half|60|mangosteen|fruit|火龙果 buah naga|e
 grapes|Grapes|1 cup|105|fruitbowl|fruit|葡萄 anggur|e
 pear|Pear|1 medium|100|pear|fruit|梨 pir|e
-kiwi|Kiwi|1 piece|45|guava|fruit|奇异果 猕猴桃|e
+kiwi|Kiwi|1 piece|45|kiwi|fruit|奇异果 猕猴桃|e
 strawberries|Strawberries|8 pieces|35|fruitbowl|fruit|草莓|e
 avocado|Avocado|half|160|avocado|fruit|牛油果 鳄梨|e
 dates|Dates|3 pieces|60|nuts|fruit|椰枣 kurma 红枣|m
@@ -287,8 +303,8 @@ water|Water|1 glass|0|water|drinks|白开水 air kosong ais kosong|e
 tehtarik|Teh tarik|1 glass|130|tehtarik|drinks|拉茶 teh susu milk tea|m
 tehtariklesssugar|Teh tarik kurang manis|1 glass|90|tehtarik|drinks|少糖拉茶 less sweet|e
 tehais|Teh ais|1 glass|150|milktea|drinks|冰奶茶 iced milk tea|e
-teho|Teh O|1 cup|60|tehtarik|drinks|茶乌 红茶加糖 black tea|m
-tehokosong|Teh O kosong|1 cup|0|tehtarik|drinks|无糖茶 plain tea 中国茶 chinese tea green tea|e
+teho|Teh O|1 cup|60|teao|drinks|茶乌 红茶加糖 black tea|m
+tehokosong|Teh O kosong|1 cup|0|teao|drinks|无糖茶 plain tea 中国茶 chinese tea green tea|e
 kopi|Kopi|1 cup with milk|130|kopi|drinks|咖啡 kopi susu coffee nescafe|m
 kopio|Kopi O|1 cup|60|kopi|drinks|咖啡乌 black coffee|m
 kopiokosong|Kopi O kosong|1 cup|5|kopi|drinks|无糖黑咖啡 americano 美式|e
@@ -324,11 +340,13 @@ softdrink|Soft drink|1 can|150|can|drinks|汽水 cola coke 可乐 sprite|m
 softdrinkzero|Soft drink, zero sugar|1 can|0|can|drinks|无糖汽水 cola zero diet|e
 isotonic|Isotonic drink|1 can|90|can|drinks|运动饮料 100plus|e
 soymilk|Soy milk|1 glass|150|milk|drinks|豆浆 air soya|m
+soymilkless|Soy milk, no sugar|1 glass|90|milk|drinks|无糖豆浆 air soya kosong|e
 chrysanthemum|Chrysanthemum tea|1 packet|90|orangejuice|drinks|菊花茶 packet drink 包装饮料|e
 lychee|Lychee drink|1 glass|140|rose|drinks|荔枝水 laici|m
 freshmilk|Fresh milk|1 glass|155|milk|drinks|鲜奶 牛奶 susu segar|e
 lowfatmilk|Low-fat milk|1 glass|110|milk|drinks|低脂奶 susu rendah lemak|e
 yogurt|Yogurt|1 cup, low fat|90|yogurt|drinks|酸奶 优格|m
+greekyogurt|Greek yogurt, plain|1 cup, 150 g|110|yogurt|drinks|无糖酸奶 希腊酸奶 greek|e
 yogurtdrink|Yogurt drink|1 bottle|150|shake|drinks|优酪乳 yakult 养乐多|e
 smoothie|Smoothie|1 cup|250|shake|drinks|果昔 冰沙 juice blend|e
 proteinshake|Protein shake|1 scoop with water|130|shake|drinks|蛋白粉 whey|e

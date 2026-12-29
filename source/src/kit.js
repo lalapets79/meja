@@ -276,4 +276,4 @@ export function scale(face) { // a small kitchen scale; face is the texture of i
   const dial = new T.Group(), plate0 = new T.Mesh(new T.CircleGeometry(.36, 56), new T.MeshStandardMaterial({map: face, roughness: .45})), rim = new T.Mesh(new T.TorusGeometry(.365, .032, 12, 60), new T.MeshPhysicalMaterial({color: "#ffffff", roughness: .25, clearcoat: 1})), needle = new T.Mesh(new T.BoxGeometry(.022, .29, .012).translate(0, .1, .02), new T.MeshStandardMaterial({color: "#ff4a2b", roughness: .4})), pin = new T.Mesh(new T.CylinderGeometry(.034, .034, .04, 18).rotateX(PI / 2).translate(0, 0, .02), new T.MeshStandardMaterial({color: "#20443a", roughness: .4}));
   dial.add(plate0, rim, needle, pin); dial.position.set(0, .56, .37); dial.rotation.x = -.802; dial.traverse((m) => { m.receiveShadow = true; }); o.add(dial); o.userData = {needle}; return o;
 }
-export {turned as lathe, disc, box, ball, blob, tube, at, mix, C, N, V, bumpy, spoon, rice, halfEgg, cucumber, leafy, sauce, thick, weld, TAU};
+export {turned as lathe, paint, disc, box, ball, blob, tube, at, mix, C, N, V, bumpy, spoon, rice, halfEgg, cucumber, leafy, sauce, thick, weld, TAU};
