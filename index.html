@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Meja</title>
 <meta name="description" content="One table for two: three meals and four minutes a day, and every day becomes a flower.">
-<meta name="theme-color" content="#cdf1e1">
+<meta name="theme-color" content="#f7e8d2">
+<script>/* the background that was picked on this phone, before anything else is there */try{var a=localStorage.getItem("meja-air");if(/^#[0-9a-f]{6}$/.test(a)){document.documentElement.style.setProperty("--air",a);document.querySelector("meta[name=theme-color]").content=a}}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meja">
@@ -15,7 +16,7 @@
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="meja.css?v=6d1a5edf">
+<link rel="stylesheet" href="meja.css?v=52ab0fd7">
 </head>
 <body class="wait">
 <canvas id="cv" aria-label="The table, with every dish of the day on it"></canvas>
@@ -27,7 +28,6 @@
 <main>
   <section id="s0">
     <div id="them"></div>
-    <button id="menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.800"/><path d="M12 3.200v17.600M12 12h8.800"/></svg><span></span></button>
     <div class="cloth low" id="mine">
       <div class="hd8"><button class="left8" id="me"></button><button class="tile8" id="tile"></button></div>
       <button class="bowls" id="bowls" tabindex="-1" aria-hidden="true"></button>
@@ -58,6 +58,6 @@
 <div id="sheets"></div>
 <div id="note" role="status"></div>
 <noscript>Meja needs JavaScript.</noscript>
-<script src="meja.js?v=6d1a5edf" defer></script>
+<script src="meja.js?v=52ab0fd7" defer></script>
 </body>
 </html>

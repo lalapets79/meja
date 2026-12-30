@@ -1,13 +1,14 @@
 /* the page: the table and everything around it */
 import {table} from "./table.js";
+import {FLOORS, picked} from "./floor.js";
 import {store, known, onlyFor, BACK} from "./store.js";
-import {FOODS, FOOD_BY, MOVES, MOVE_BY, nameIn} from "./foods.js";
+import {MOVES, MOVE_BY, nameIn} from "./foods.js";
 import {dayOf, dateOf, shift, apart, gone, goal, extra, gross, partOf, kcalOf, trend, pace, real} from "./sums.js";
 import {$, $$, el, esc, nf, kg1, icon, roll, note, news, calm, onSheets, closeAll, top, seg, onSeg} from "./ui.js";
 import {tx, nx, zh, locale, onLang} from "./lang.js";
 import {home, bowls, amt, PAGES} from "./home.js";
-import {nameOf, lookOf} from "./meal.js";
-import {SET_BY, oldLook} from "./plates.js";
+import {nameOf, looksOf} from "./meal.js";
+import {oldLook} from "./plates.js";
 import {isSkip, half, road} from "./today.js";
 import {inBowls} from "./flower.js";
 import {gate, setup} from "./door.js";
@@ -17,22 +18,22 @@ import {isTabata} from "./plan.js";
 const uuid = () => crypto.randomUUID ? crypto.randomUUID() : ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 
 export async function start(net) {
-  const q = new URLSearchParams(location.search), A = {net, uuid}; let S = null, t, flat = false; A.day = dayOf(); A.who = "me";
+  const q = new URLSearchParams(location.search), A = {net, uuid}; let S = null, t, flat = false; A.day = dayOf();
   if (q.has("join")) { try { sessionStorage.setItem("meja-join", q.get("join").slice(0, 20)); } catch (e) { /* typed in by hand then */ } history.replaceState(null, "", location.pathname); }
   if (q.has("go")) { A.want = q.get("go"); history.replaceState(null, "", location.pathname); }
   $("#prev").innerHTML = icon.back; $("#next").innerHTML = icon.on;
 
   /* a phone that can't draw in 3D gets a picture of the table, and everything else works as before */
   try { t = await table($("#cv"), {ss: +(q.get("ss") || 1), shadow: +(q.get("sh") || 1024), res: +(q.get("res") || 512), dpr: 2}); } catch (e) { flat = true; const no = () => {}; t = new Proxy({DAYS: [], still: true, project: () => [0, 0], easier: () => false, st: null}, {get: (o, k) => k in o ? o[k] : no, set: () => true}); document.body.classList.add("flat"); }
-  A.t = t; A.flat = flat; document.fonts.load("700 52px Figtree").then(() => t.redial(0)).catch(() => {});
+  /* what the table stands on, and with it the colour of the page and of the bar at the top of the phone */
+  A.floor = (key) => { if (key) try { localStorage.setItem("meja-floor", key); localStorage.setItem("meja-air", FLOORS[key].air); } catch (e) { /* only for now then */ } key = A.floorNow = key || picked(); const c = A.air = FLOORS[key].air, r = document.documentElement.style; r.setProperty("--air", c); r.setProperty("--pill", FLOORS[key].pill); r.setProperty("--airs", [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).join()); const m = $('meta[name="theme-color"]'); if (m) m.content = c; t.floor(key); if (A.wake) A.wake(); };
+  A.t = t; A.flat = flat; A.floor(); document.fonts.load("700 52px Figtree").then(() => t.redial(0)).catch(() => {});
 
   /* ── who and how much ── */
   Object.defineProperties(A, {S: {get: () => S}, me: {get: () => S.me}, other: {get: () => S.other}});
   A.name = () => S.other && S.other.name || tx("Your partner"); A.mine = (e) => kcalOf(e, S.me);
   /* what a sport is called on this phone */
   A.moveName = (m) => { const x = /^Tabata, (.+?)(?: \((\d+) rounds?\))?$/.exec(m.name || ""); if (x && zh()) return "Tabata，" + tx(x[1].charAt(0).toUpperCase() + x[1].slice(1)) + (x[2] ? tx(" ({n} rounds)", {n: x[2]}) : ""); const f = MOVE_BY[m.move || m.key]; return f && !x ? nameIn(f, zh()) : m.name; }; A.today = () => dayOf();
-  let menuFor, menuList; A.menu = () => { const D = S.list("dishes"), sig = D.map((d) => d.id + d.kcal + d.name + d.look + d.serving).join(); if (sig === menuFor) return menuList; menuFor = sig; const mine = {}, own = []; for (const d of D) { if (d.food) { if (d.user_id === S.me) mine[d.food] = d; } else own.push({key: d.id, name: d.name, serving: d.serving || "1 serving", kcal: d.kcal, look: d.look, part: "own", from: "o", by: d.user_id, words: d.name}); } return menuList = [...own, ...FOODS.map((f) => mine[f.key] ? {...f, kcal: mine[f.key].kcal, was: f.kcal, row: mine[f.key]} : f)]; };
-  A.foodBy = (k) => A.menu().find((f) => f.key === k);
   A.food = (d) => S.list("food").filter((e) => e.day === d).sort((a, b) => a.at === b.at ? (a.id < b.id ? -1 : 1) : a.at < b.at ? -1 : 1);
   A.side = (e) => { const a = partOf(e, S.me) > 0, b = S.other ? partOf(e, S.other.user_id) > 0 : false; return a && b ? "both" : b ? "her" : "me"; };
   A.moves = (d, who = S.me) => S.list("moves").filter((m) => m.day === d && m.user_id === who).sort((a, b) => a.at < b.at ? -1 : 1);
@@ -46,13 +47,12 @@ export async function start(net) {
   A.real = () => { const b = S.body, k = A.kg(); if (!b || !k) return null; const T = dayOf(), by = {}; for (const e of S.list("food")) { const v = kcalOf(e, S.me); if (v) by[e.day] = (by[e.day] || 0) + v; } return real(b, Object.entries(by).map(([day, kcal]) => ({day, kcal})), S.weights(), T, k); };
   /* the goal follows the weight, in steps of 50 */
   A.regoal = () => { const m = S.mine, b = S.body; if (!m || !m.name || !b) return; const g = A.plan(); if (!g && !b.typed) return; const want = b.typed || (Math.abs(g.exact - (m.target || 0)) > 40 ? g.target : m.target); if (want !== m.target) S.put("people", {...m, target: want}); };
-  A.myShare = () => { let last = null; for (const e of S.list("food")) if (e.with_id && !SET_BY[e.food]/* there everybody had a plate of their own */ && partOf(e, S.me) > 0 && partOf(e, S.me) < 1 && (!last || e.at > last.at)) last = e; return last ? Math.round(partOf(last, S.me) * 20) / 20 : .5; };
   A.when = (d = A.day) => { const n = new Date(); if (d === dayOf(n)) return n.toISOString(); const x = dateOf(d); x.setHours(n.getHours(), n.getMinutes(), n.getSeconds()); return x.toISOString(); };
   A.way = () => { const b = S.body, g = A.plan(); return road(S.weights(), A.kg(), b, g ? g.pace : 0, pace(S.weights(), dayOf()), dayOf()); };
   A.sayDay = (d, long) => { const n = apart(d, dayOf()); return n === 0 ? tx("Today") : n === 1 ? tx("Yesterday") : n === -1 ? tx("Tomorrow") : dateOf(d).toLocaleDateString(locale(), {weekday: long ? "long" : "short", day: "numeric", month: long ? "long" : "short"}); };
 
   /* ── writing things down ── */
-  A.add = (f, {qty = 1, who = A.who, share, kcal = f.kcal, at = A.when(), day = A.day, id = uuid(), quiet} = {}) => { const o = S.other, both = who === "both" && o, hers = who === "her" && o, mine = both ? share ?? A.myShare() : hers ? 0 : 1, row = {id, user_id: S.me, with_id: both || hers ? o.user_id : null, day, at, food: f.key, name: f.name, look: oldLook(f.look), serving: f.serving, kcal, qty, part: mine}; S.put("food", row, "added"); if (!quiet) { const all = kcal * qty, n = nameOf(row); note(both ? tx("{name}: {a} for you, {b} for {who}", {name: n, a: bowls(all * mine), b: bowls(all * (1 - mine)), who: A.name()}) : hers ? tx("{name} for {who}, {n}", {name: n, who: A.name(), n: bowls(all)}) : `${n}${zh() ? "，" : ", "}${bowls(all)}`, () => S.del("food", id)); } return row; };
+  A.add = (f, {qty = 1, who = "me", share = .5, at = A.when(), day = A.day, id = uuid(), quiet} = {}) => { const o = S.other, two = who === "both" && o, row = {id, user_id: S.me, with_id: two ? o.user_id : null, day, at, food: f.key, name: f.name, look: oldLook(f.look), serving: f.serving, kcal: f.kcal, qty, part: two ? share : 1}; S.put("food", row, "added"); if (!quiet) note(`${nameOf(row)}${zh() ? "，" : ", "}${bowls(row.kcal * qty)}`, () => S.del("food", id)); return row; };
   A.did = (m, minutes, kcal = null, day = A.day, at = A.when(day), id = uuid()) => { S.put("moves", {id, user_id: S.me, day, at, move: m.key, name: m.name, met: m.met, minutes, kcal}); note(`${A.moveName(m)}${minutes ? (zh() ? "，" : ", ") + tx("{n} min", {n: minutes}) : ""}`, () => S.del("moves", id)); t.flare(0); };
 
   /* ── painting ── */
@@ -60,10 +60,12 @@ export async function start(net) {
   function paint() {
     const T = dayOf(), d = A.day, now = d === T, F = A.food(d), o = S.other; $("#date").textContent = A.sayDay(d); $("#date").classList.toggle("back", !now); $("#next").disabled = d >= T;
     const s = A.home.state(d), room = A.room(d), hs = o ? A.home.state(d, o.user_id) : null; t.seat(!!o); t.progress(room ? s.kcal / room : 0, o && o.target ? hs.kcal / o.target : 0);
-    t.set(F.filter((e) => !isSkip(e)).map((e) => ({id: e.id, who: A.side(e), look: lookOf(e), kcal: e.kcal * e.qty})), A.instant); A.instant = false;
+    t.set(laid(F.filter((e) => !isSkip(e))), A.instant); A.instant = false;
     A.tab.connect(); A.home.paint(); A.tab.paint(); flames(); weight(); state(); for (const f of A.live) f(); requestAnimationFrame(lows);
   }
   A.live = new Set();
+  /* what stands on the table: one dish for every entry, and when there is room, what else was in the words (chicken rice and an iced tea) */
+  const laid = (F) => { const out = F.map((e) => ({id: e.id, who: A.side(e), look: looksOf(e)[0], kcal: e.kcal * e.qty})), free = {me: 5, her: 5, both: 4}; for (const x of out) free[x.who]--; for (const e of F.slice().reverse()) { const who = A.side(e); looksOf(e).slice(1).forEach((look, i) => { if (free[who]-- > 0) out.push({id: e.id + "~" + (i + 1), who, look, kcal: 26}); }); } return out; };
   const state = () => { if (!S) return; const n = S.unsent, x = $("#state"); x.textContent = net.demo ? tx("sample data") : S.away || navigator.onLine === false ? (n ? tx("offline, {n} to send", {n}) : tx("offline")) : ""; }; A.state = state;
   /* moving */
   const flames = () => { const b = A.burned(A.day), o = S.other, now = A.day === dayOf(), M = A.moves(A.day), min = M.reduce((a, m) => a + (m.minutes || 0), 0), hm = o ? A.moves(A.day, o.user_id) : [], hmin = hm.reduce((a, m) => a + (m.minutes || 0), 0); t.burn(b ? .8 + Math.min(.62, b.sport / 1100) : .8, .8 + Math.min(.62, hmin / 150));
@@ -92,7 +94,7 @@ export async function start(net) {
   /* going to another day */
   A.go = async (d, where = 0) => { const T = dayOf(); if (d > T) d = T; if (d === A.day) { if (where === 0) scroll(0); return; } A.day = d; A.paint(); if (where === 0) scroll(0); if (S.fresh && shift(d, -6) < shift(T, -BACK)) { const x = shift(d, -6); if (!await S.range(x, d)) note(tx("Older days need a connection")); } };
   $("#prev").onclick = () => A.go(shift(A.day, -1), null); $("#next").onclick = () => A.go(shift(A.day, 1), null); $("#date").onclick = () => A.day === dayOf() ? scroll(p > 2.5 ? 0 : 3) : A.go(dayOf(), null); $("#wPrev").onclick = () => A.home.turn(-1); $("#wNext").onclick = () => A.home.turn(1);
-  $("#gear").onclick = () => A.sheets.settings(); $("#menu").onclick = () => A.sheets.menu(); $("#snack").onclick = () => A.sheets.meal("s"); $("#me").onclick = $("#bowls").onclick = () => A.target() ? A.sheets.day("me") : A.sheets.goal(); $("#tile").onclick = () => scroll(3);
+  $("#gear").onclick = () => A.sheets.settings(); $("#snack").onclick = () => A.sheets.meal("s"); $("#me").onclick = $("#bowls").onclick = () => A.target() ? A.sheets.day("me") : A.sheets.goal(); $("#tile").onclick = () => scroll(3);
 
   /* ── scrolling ── */
   const secs = $$("section", $("main")), still = q.has("still"); let to = 0, p = 0, open = false; const scroll = (i) => { closeAll(); scrollTo({top: secs[i].offsetTop, behavior: calm ? "auto" : "smooth"}); }; A.scroll = scroll;
@@ -103,7 +105,7 @@ export async function start(net) {
   /* touching the table: spin the turntable, tap a dish */
   { let on = null, lx = 0, v = 0, x0 = 0, y0 = 0, far = 0, t0 = 0, spin = false; const cv = $("#cv"); cv.addEventListener("pointerdown", (e) => { wake(); if (p > .3 || !S || open || A.full) return; on = e.pointerId; x0 = lx = e.clientX; y0 = e.clientY; far = 0; t0 = e.timeStamp; const [x, y] = t.project(0, .2, 0), [x2] = t.project(1.6, .2, 0); spin = Math.hypot(e.clientX - x, (e.clientY - y) * 1.2) < x2 - x; if (spin) { v = 0; cv.setPointerCapture(on); t.turn(0); } });
     cv.addEventListener("pointermove", (e) => { if (e.pointerId !== on) return; far = Math.max(far, Math.hypot(e.clientX - x0, e.clientY - y0)); if (!spin) return; const d = (e.clientX - lx) * .011; lx = e.clientX; v = v * .6 + d * .4; t.nudge(d); }); const up = (e) => { if (e.pointerId !== on) return; on = null; if (spin) t.turn(v); if (e.type === "pointerup" && far < 9 && e.timeStamp - t0 < 500) { t.turn(0); tapped(t.pick(e.clientX, e.clientY)); } }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); }
-  const tapped = (h) => { if (!h) return; if (h === "scale") scroll(2); else if (h === "flame") scroll(1); else if (h === "figure") A.tab.open(); else if (h === "me") A.sheets.food(); else if (h === "her") S.other ? A.sheets.day("her") : A.sheets.invite(); else { const e = S.get("food", h.id); if (e) A.sheets.entry(e); } };
+  const tapped = (h) => { if (!h) return; if (h === "scale") scroll(2); else if (h === "flame") scroll(1); else if (h === "figure") A.tab.open(); else if (h === "me") A.sheets.food(); else if (h === "her") S.other ? A.sheets.day("her") : A.sheets.invite(); else { const e = S.get("food", String(h.id).split("~")[0]); if (e) A.sheets.entry(e); } };
 
   /* ── drawing ── thirty times a second when only the flames move, and not at all after a while without a touch */
   let last = performance.now(), T0 = 0, seen = last, slow = 0, alive = last; const wake = () => { alive = performance.now(); }; A.wake = wake; for (const e of ["pointerdown", "keydown", "focus"]) addEventListener(e, wake, {passive: true});
@@ -116,11 +118,13 @@ export async function start(net) {
   const out = (why) => { if (S) S.stop(); S = null; A.ready = false; document.body.classList.add("wait"); closeAll(); scrollTo(0, 0); t.set(backdrop, still); t.seat(true); t.progress(.55, .6); t.burn(1, .95); t.weigh(null); wake(); gate(A, enter, why); };
   const enter = async (id) => { if (S && S.me === id) return; if (S) S.stop(); onlyFor(id); S = store(net, id); A.ready = false; moveSig = scaleSig = ""; A.home.forget(); A.day = dayOf();
     S.on((why, m) => { if (A.full && why === "theirs") return; if (why === "theirs" && m.t === "food" && m.row.day === dayOf() && S.other && m.row.user_id === S.other.user_id && Math.abs(Date.now() - new Date(m.row.at)) < 36e5) { const mine = kcalOf(m.row, S.me); if (!isSkip(m.row)) news(mine ? tx("{name} shared {food}: {n} for you", {name: A.name(), food: nameOf(m.row), n: bowls(mine)}) : tx("{name} just added {food}", {name: A.name(), food: nameOf(m.row)})); wake(); } if (why === "theirs" && m.t === "moves" && m.row.day === dayOf() && Math.abs(Date.now() - new Date(m.row.at)) < 36e5) news(`${A.name()}${zh() ? "：" : ": "}${A.moveName(m.row)}${m.row.minutes ? (zh() ? "，" : ", ") + tx("{n} min", {n: m.row.minutes}) : ""}`); if (why === "refused") note(tx("Not saved: {why}", {why: m.message})); if (why === "trouble") trouble(m); if (why === "mine" && (m.t === "weights" || m.t === "body")) A.regoal(); if (why === "news" && !A.ready && ready()) arrive(); if (why === "sent" || why === "away") return state(); if (why === "mine" || why === "news" || why === "theirs") wake(); A.paint(); });
-    if (ready()) arrive(); S.sync().then((ok) => { if (ok && S && ready()) A.regoal(); if (!S || A.ready) return; if (ok) { if (ready()) arrive(); else setup(A, () => { arrive(true); }); } else if (S.away) offlineFirst(); }); S.listen(); };
+    if (ready()) arrive(); S.sync().then((ok) => { if (ok && S && ready()) { A.regoal(); tidy(); } if (!S || A.ready) return; if (ok) { if (ready()) arrive(); else setup(A, () => { arrive(true); }); } else if (S.away) offlineFirst(); }); S.listen(); };
   const ready = () => S.mine && S.mine.name && S.body, offlineFirst = () => { gate.wait && gate.wait(); note(tx("The first time needs a connection")); setTimeout(() => S && !A.ready && S.sync().then((ok) => ok && !A.ready && (ready() ? arrive() : setup(A, () => arrive(true)))), 4000); };
-  const arrive = (first) => { if (A.ready) return; A.ready = true; document.body.classList.remove("wait"); gate.close(); if (!first) t.set([], true); else t.set([]); A.instant = still; A.words(); A.paint(); requestAnimationFrame(fit); let c = null; try { c = sessionStorage.getItem("meja-join"); } catch (e) { /* none */ } if (c) { try { sessionStorage.removeItem("meja-join"); } catch (e) { /* none */ } setTimeout(() => A.sheets.invite(c), 900); } else if (first) { seen0(true); setTimeout(() => A.sheets.welcome(), 1600); } else if (A.want) { const w = A.want; A.want = null; setTimeout(() => w === "tabata" ? A.tab.open() : w === "weigh" ? A.sheets.weigh() : A.sheets.food(), 500); } else { const v = seen0(); if (v < 2) setTimeout(() => { if (!top()) v ? A.target() && A.sheets.menu(true) : A.sheets.intro(true); }, 1100); } };
-  /* whoever knows Meja from before is told once what is new: 0 is the very first Meja, 1 the one with the bowls, 2 the one that says what to eat */
+  const arrive = (first) => { if (A.ready) return; A.ready = true; document.body.classList.remove("wait"); gate.close(); if (!first) t.set([], true); else t.set([]); A.instant = still; A.words(); A.paint(); requestAnimationFrame(fit); let c = null; try { c = sessionStorage.getItem("meja-join"); } catch (e) { /* none */ } if (c) { try { sessionStorage.removeItem("meja-join"); } catch (e) { /* none */ } setTimeout(() => A.sheets.invite(c), 900); } else if (first) { seen0(true); setTimeout(() => A.sheets.welcome(), 1600); } else if (A.want) { const w = A.want; A.want = null; setTimeout(() => w === "tabata" ? A.tab.open() : w === "weigh" ? A.sheets.weigh() : A.sheets.food(), 500); } else if (!seen0()) setTimeout(() => { if (!top()) A.sheets.intro(true); }, 1100); };
+  /* whoever knows the very first Meja, the one that counted calories, is told once what is different */
   const seen0 = (set) => { try { const v = +localStorage.getItem("meja-easy") || 0; if (set || v < 2) localStorage.setItem("meja-easy", "2"); return v; } catch (e) { return net.demo ? 0 : 2; } };
+  /* the Meja before this one could ring before lunch and before dinner. Nothing would switch that off any more, so it is taken away, once */
+  const tidy = async () => { try { if (localStorage.getItem("meja-tidy") === S.me) return; const me = S.me; await net.tidy(); localStorage.setItem("meja-tidy", me); for (const k of ["meja-lunch", "meja-dinner", "meja-menu"]) localStorage.removeItem(k); } catch (e) { /* without a connection: next time */ } };
   /* the words that stand on the page itself */
   A.words = () => { $$("#parts button").forEach((b, i) => { $("span", b).textContent = tx(PAGES[i][0]); b.setAttribute("aria-label", tx(PAGES[i][1])); }); $("#mCap").textContent = tx("Or something else"); $("#wPrev").textContent = tx("Month before"); $("#wNext").textContent = tx("Month after"); $("#prev").setAttribute("aria-label", tx("Day before")); $("#next").setAttribute("aria-label", tx("Day after")); $("#gear").setAttribute("aria-label", tx("Settings")); $("#me").setAttribute("aria-label", tx("See everything you ate")); $("#cv").setAttribute("aria-label", tx("The table, with every dish of the day on it")); $(".when").setAttribute("aria-label", tx("Day")); };
   onLang(() => { A.words(); if (!S) return void out(); moveSig = scaleSig = ""; A.home.forget(); A.tab.forget(); $("#bNum").v = $("#wNum").v = undefined; if (A.ready) A.paint(); });

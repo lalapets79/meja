@@ -12,8 +12,8 @@ export const MEALS = {b: {from: 4, to: 10.5, at: 8.5}, l: {from: 10.5, to: 15.5,
 const CODE = "blds";/* which meal it was is kept in the last digits of the time: 0.101 to 0.104 seconds */
 const hour = (d) => d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
 export const mealNow = (now = new Date()) => { const h = hour(now); return MAIN.find((m) => h >= MEALS[m].from && h < MEALS[m].to) || "s"; };
-/* the time to write down for a meal of that day */
-export const stamp = (day, meal, now = new Date()) => { const m = MEALS[meal], h = hour(now), d = dateOf(day); if (day === dayOf(now) && h >= m.from && h < m.to) d.setHours(now.getHours(), now.getMinutes(), now.getSeconds()); else d.setHours(Math.floor(m.at), Math.round(m.at % 1 * 60), 0); d.setMilliseconds(101 + CODE.indexOf(meal)); return d.toISOString(); };
+/* the time to write down for a meal of that day. nth: how much is there already, so that what is added later also stands behind it */
+export const stamp = (day, meal, now = new Date(), nth = 0) => { const m = MEALS[meal], h = hour(now), d = dateOf(day); if (day === dayOf(now) && h >= m.from && h < m.to) d.setHours(now.getHours(), now.getMinutes(), now.getSeconds()); else d.setHours(Math.floor(m.at), Math.round(m.at % 1 * 60), Math.min(59, nth)); d.setMilliseconds(101 + CODE.indexOf(meal)); return d.toISOString(); };
 /* the same dish at another meal */
 export const restamp = (at, meal) => { const d = new Date(at), m = MEALS[meal], h = hour(d); if (h < m.from || h >= m.to || meal === "s" && mealOf({at}) !== "s") d.setHours(Math.floor(m.at), Math.round(m.at % 1 * 60), 0); d.setMilliseconds(101 + CODE.indexOf(meal)); return d.toISOString(); };
 const LIGHT = new Set(["drinks", "sweet", "fruit", "extras"]);
@@ -50,9 +50,8 @@ export function nextOf(s, now = new Date(), {weigh = false, past = false} = {}) 
   if (gone.length) return meal(gone[0]);
   return open.length ? {k: "rest", until: open[0]} : {k: "done"};
 }
-/* how much of what is left suits this meal, in kcal */
-const SHARE = {b: .22, l: .34, d: .34, s: .1};
-export function suits(meal, s, room) { if (!room) return null; const left = room - s.kcal, todo = MAIN.filter((m) => !s.done[m] && MAIN.indexOf(m) >= MAIN.indexOf(meal)); if (meal === "s") { const need = MAIN.filter((m) => !s.done[m]).reduce((a, m) => a + SHARE[m], 0); return Math.max(0, Math.min(room * .15, left - need * room * .8)); } if (!todo.includes(meal)) todo.push(meal); const w = todo.reduce((a, m) => a + SHARE[m], 0); return Math.max(0, Math.min(room * .45, left * SHARE[meal] / w)); }
+/* how a day is usually shared out */
+const SHARE = {b: .22, l: .34, d: .34};
 
 /* one line that says how it stands: [the sentence, what goes in it] */
 export function coach(s, room, now = new Date(), {past = false} = {}) {
@@ -75,11 +74,5 @@ export function road(W, now, body, planned, measured, today) {
 /* time to step on the scale: once a week */
 export const weighDue = (W, today) => !W.length || apart(W[W.length - 1].day, today) >= 7;
 
-/* ── meals you had before, whole ── the last weeks' lunches as they were, the most usual first */
-export function again(food, who, meal, today, max = 3) {
-  const D = new Map(); for (const e of food) { const n = apart(e.day, today); if (n < 0 || n > 45 || partOf(e, who) <= 0 || isSkip(e) || isQuick(e.food) || mealOf(e) !== meal) continue; const k = e.day; if (!D.has(k)) D.set(k, []); D.get(k).push(e); }
-  const S = {}; for (const [d, L] of D) { if (d === today) continue; const keys = [...new Set(L.map((e) => e.food || e.name))].sort().join("+"), n = apart(d, today), o = S[keys] ||= {keys, score: 0, n: 0, last: ""}; o.score += Math.exp(-n / 18); o.n++; if (d > o.last) { o.last = d; o.list = L; } }
-  return Object.values(S).filter((o) => o.list.length > 1 || o.n > 1).sort((a, b) => b.score * (b.list.length > 1 ? 1.4 : 1) - a.score * (a.list.length > 1 ? 1.4 : 1)).slice(0, max).map((o) => ({...o, kcal: o.list.reduce((a, e) => a + e.kcal * e.qty, 0)}));
-}
 /* the days of a month, in weeks from Monday */
 export const monthOf = (day) => { const d = dateOf(day.slice(0, 8) + "01"), first = dayOf(d), pad = (d.getDay() + 6) % 7, n = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return {first, last: shift(first, n - 1), pad, days: Array.from({length: n}, (_, i) => shift(first, i))}; };

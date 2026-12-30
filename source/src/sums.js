@@ -61,11 +61,3 @@ export function real(b, days /* {day, kcal} */, weights, today, kg) {
   const food = sum(L, (d) => d.kcal) / L.length, measured = clamp(food - p / 7 * KILO, g.burn * .7, g.burn * 1.4), sure = clamp((Math.min(span, from) - 6) / 24, .3, .85) * clamp(L.length / Math.min(from, 28), .5, 1);
   return {need: 0, burn: Math.round((measured * sure + g.burn * (1 - sure)) / 10) * 10, measured, food, formula: g.burn, days: L.length, weighins: W.length};
 }
-
-/* what you usually have at this time of the day comes first */
-export function usual(food, who, now = new Date()) {
-  const h = now.getHours() + now.getMinutes() / 60, today = dayOf(now), S = {}; for (const e of food) { const k = e.food; if (!k || partOf(e, who) <= 0) continue; const n = apart(e.day, today); if (n < 0 || n > 60) continue; const d = new Date(e.at), a = Math.abs(d.getHours() + d.getMinutes() / 60 - h), near = Math.min(a, 24 - a), o = S[k] ||= {key: k, score: 0, last: "", n: 0}; o.score += Math.exp(-n / 21) * (near < 2 ? 1 : near < 3.5 ? .45 : .12); o.n++; if (e.at > o.last) { o.last = e.at; o.qty = +e.qty; } } return Object.values(S).sort((a, b) => b.score - a.score);
-}
-/* and until there is anything to go by, what people here have at that hour */
-export const START = [[4, 11, "nasilemak roticanai kayatoast kopi tehtarik softeggs wantanmee pauayam oats karipap banana milo"], [11, 15, "chickenrice mixedrice currymee nasikandar friedricekampung laksajohor asamlaksa limauais yongtaufoo salad tehais watermelon"], [15, 18, "karipap kuihlapis pisanggoreng cendol tehtarik bubbletea kopiais popiah rojak donut apple keropoklekor"], [18, 22, "mixedrice ckt satay chickenrice friedricechinese claypotrice hokkienmee tomyam steamedfish kangkung whiterice limauais"], [22, 28, "maggigoreng roticanai satay meegoreng tehtarik ramly porridge milo kayatoast nuggets banana tehokosong"]];
-export const starters = (now = new Date()) => { const h = now.getHours() < 4 ? now.getHours() + 24 : now.getHours(); return START.find(([a, b]) => h >= a && h < b)[2].split(" "); };

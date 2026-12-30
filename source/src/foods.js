@@ -1,9 +1,9 @@
-/* What people here eat, with calories for one serving.
-   key | name | one serving | kcal | look on the table | part of the menu | other names | where the number is from
+/* What people here eat, with calories for one serving. Nobody sees this list: guess.js looks for these dishes in what somebody typed, and what was picked
+   from it with an earlier Meja keeps its name and its picture.
+   key | name | one serving | kcal | look on the table | what kind of thing | other names | where the number is from
    m  = as listed in Bank Kalori Makanan 2022, Ministry of Health Malaysia (rounded)
    g  = its value for the same weight, for the plate you usually get
-   e  = an estimate from commonly published values
-   Everybody can change a number for themselves; that is then remembered. */
+   e  = an estimate from commonly published values */
 const T = `
 nasilemak|Nasi lemak|1 packet with egg and sambal|350|nasilemak|rice|椰浆饭 coconut rice|m
 nasilemakplain|Nasi lemak, plain|1 small packet|320|nasilemak|rice|椰浆饭 biasa bungkus|m
@@ -365,22 +365,18 @@ peanutsauce|Peanut sauce|2 tablespoons|60|curry|extras|花生酱 kuah kacang sat
 currygravy|Curry gravy|1 ladle|80|curry|extras|咖喱汁 kuah banjir|e
 sambal|Sambal belacan|1 teaspoon|10|tomyam|extras|参巴 chilli|m
 `;
-export const MENU = [["rice", "Rice"], ["noodles", "Noodles"], ["bread", "Bread and breakfast"], ["dishes", "Meat, fish, egg"], ["veg", "Vegetables and soup"], ["western", "Western"], ["snacks", "Snacks and kuih"], ["sweet", "Sweet"], ["fruit", "Fruit"], ["drinks", "Drinks"], ["extras", "Extras"]];
 export const FOODS = T.trim().split("\n").map((l) => { const [key, name, serving, kcal, look, part, also, from] = l.split("|"); return {key, name, serving, kcal: +kcal, look, part, also, from, words: (name + " " + also).toLowerCase()}; });
 export const FOOD_BY = Object.fromEntries(FOODS.map((f) => [f.key, f]));
 /* the name people here use in Chinese is the first one behind each dish, with a few exceptions */
 const ZHN = {nasilemakplain: "原味椰浆饭", nasigorengusa: "USA 炒饭", mixedrice: "杂饭，一肉两菜", mixedrice2: "杂饭，两肉一菜", peanutsauce: "沙爹花生酱", sambal: "参巴辣椒", kopio: "咖啡乌", tabata: "Tabata", gymhard: "重量训练，重", gym: "重量训练", bikeeasy: "骑脚踏车，轻松", bike: "骑脚踏车", swim: "游泳，轻松", swimhard: "游泳，快", jog: "慢跑", run: "跑步", walk: "走路", walkslow: "慢走、逛街", hike: "爬山", hikepack: "背包登山", cooking: "煮饭洗碗", circuit: "循环训练", cardio: "跟影片运动"}, cjk = /[\u3400-\u9fff][\u3400-\u9fff0-9]*/;
 export const nameIn = (f, zh) => !zh ? f.name : ZHN[f.key] || ((f.also || "").match(cjk) || [f.name])[0];
 
-/* the words people type first, whole words before pieces of words */
+/* looking for a sport: the words people type first, whole words before pieces of words */
 const plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
 export function find(list, text, used = {}) {
   const w = plain(text).split(" ").filter(Boolean); if (!w.length) return [];
   return list.map((f, i0) => { const all = f.plain ||= plain(f.words || f.name), name = f.plainName ||= plain(f.name); let s = 0; for (const x of w) { const i = all.indexOf(x); if (i < 0) return null; s += name.startsWith(x) ? 9 : name.split(" ").some((y) => y.startsWith(x)) ? 6 : i === 0 || all[i - 1] === " " || /[\u3400-\u9fff]/.test(x) ? 4 : 1; if (all.split(" ").includes(x)) s += 2; } return [s + (name === w.join(" ") ? 9 : 0) + Math.min(5, Math.log2(1 + (used[f.key] || 0)) * 1.6) - name.length / 500 - i0 / 400, f];/* the everyday ones stand first in the list */ }).filter(Boolean).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
 }
-/* a look for a dish somebody typed in themselves */
-const HINTS = [["bubble boba 珍珠", "bubbletea"], ["latte cappuccino", "latte"], ["coffee kopi 咖啡", "kopi"], ["teh tea 茶", "tehtarik"], ["milo 美禄", "milo"], ["beer 啤酒", "beer"], ["wine 酒", "wine"], ["juice jus 汁", "orangejuice"], ["milk susu 奶", "milk"], ["shake smoothie", "shake"], ["cola soda 汽水", "can"], ["water 水", "water"], ["nasi rice 饭", "mixedrice"], ["mee mi noodle bihun kuey teow laksa pasta spaghetti 面 粉", "soupnoodles"], ["soup sup 汤", "soup"], ["curry kari rendang 咖喱", "curry"], ["chicken ayam 鸡", "friedchicken"], ["fish ikan salmon 鱼", "fish"], ["prawn udang crab squid 虾 蟹", "prawns"], ["egg telur 蛋", "friedegg"], ["tofu tauhu tempe 豆腐", "tofu"], ["veg sayur 菜", "greens"], ["salad 沙拉", "salad"], ["burger 汉堡", "burger"], ["pizza 披萨", "pizza"], ["fries 薯条", "fries"], ["beef pork steak daging 肉", "steak"], ["cake kek 蛋糕", "cake"], ["ice cream ais krim 冰", "icecream"], ["chocolate coklat 巧克力", "chococake"], ["donut", "donut"], ["biscuit biskut cookie 饼", "cookies"], ["kuih 糕", "kuih"], ["bread roti toast sandwich 面包", "sandwich"], ["fruit buah 果", "fruitbowl"], ["nut kacang 花生", "nuts"], ["chips keropok", "chips"]];
-export const guessLook = (name) => { const n = plain(name); for (const [k, look] of HINTS) if (k.split(" ").some((w) => /[\u3400-\u9fff]/.test(w) ? n.includes(w) : n.split(" ").some((x) => x.startsWith(w)))) return look; return "mixedrice"; };
 
 /* what you can do, with its MET (2024 Adult Compendium of Physical Activities): how many times your resting burn */
 const D = `
